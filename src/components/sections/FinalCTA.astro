@@ -23,45 +23,12 @@ const tr = t[lang];
 </section>
 
 <style>
-  .final-cta {
-    padding: 100px 0;
-    background: var(--color-graphite);
-    position: relative;
-    overflow: hidden;
-  }
-  .final-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
-  }
-  .final-cta-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-  .final-cta-title {
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 800;
-    color: white;
-    margin-bottom: 16px;
-  }
-  .final-cta-subtitle {
-    font-size: 18px;
-    color: var(--color-steel);
-    margin-bottom: 40px;
-    line-height: 1.7;
-  }
-  .final-cta-buttons {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .btn-lg {
-    padding: 16px 40px;
-    font-size: 16px;
-  }
+.final-cta { position: relative; overflow: hidden; padding: 70px 0; background: #102542; border-top: 1px solid #1f3857; }
+  .final-cta::before { content: ''; position: absolute; top: 0; right: 6%; bottom: 0; width: 1px; background: #ffffff10; box-shadow: 100px 0 #ffffff10, -100px 0 #ffffff10; pointer-events: none; }
+  .final-cta-content { position: relative; z-index: 1; width: 100%; max-width: none; text-align: left; }
+  .final-cta-title { max-width: 940px; margin-bottom: 18px; color: white; font-size: clamp(29px, 3.7vw, 44px); line-height: 1.2; font-weight: 700; letter-spacing: -.035em; }
+  .final-cta-subtitle { max-width: 750px; margin-bottom: 30px; color: #bed0e7; font-size: 16px; line-height: 1.85; }
+  .final-cta-buttons { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+  .btn-lg { min-height: 50px; padding: 14px 26px; font-size: 14px; }
+  @media (max-width: 640px) { .final-cta { padding: 52px 0; } .final-cta-title { font-size: 30px; } .final-cta-subtitle { font-size: 15px; } .final-cta-buttons { flex-direction: column; align-items: stretch; } }
 </style>

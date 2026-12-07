@@ -34,6 +34,19 @@ ASTRO_TELEMETRY_DISABLED=1 npm run build
 npm audit --audit-level=low
 ```
 
+После сборки можно проверить формы и адаптивный интерфейс в Chromium:
+
+```sh
+node tests/browser-smoke.mjs
+node tests/layout-smoke.mjs
+```
+
+Нужны Playwright и Chromium (в облачной среде установлены). Проверки используют
+локальные серверы и тестовые данные; реальные письма не отправляются.
+`layout-smoke.mjs` проверяет все шесть страниц RU/EN на ширинах от 360 до 1568 px,
+ссылки, мобильное меню и CSP. Для сохранения скриншотов задайте
+`SCREENSHOT_DIR` вне репозитория.
+
 Сервер запускается из корня с защищёнными переменными окружения:
 `node --env-file=/etc/acceptmetall/orders.env server/index.mjs`.
 Для публикации на Pages задайте repository variable `PUBLIC_ORDER_API_URL` —

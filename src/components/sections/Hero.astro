@@ -7,157 +7,188 @@ interface Props {
 
 const { lang } = Astro.props;
 const tr = t[lang];
+const productImage = `${import.meta.env.BASE_URL}images/supply-metal.webp`;
+const transportLabels = lang === 'ru'
+  ? ['Морские перевозки', 'Ж/Д транспорт', 'Промышленные поставки', 'До склада']
+  : ['Sea Freight', 'Rail Transport', 'Industrial Supply', 'To Warehouse'];
 ---
 
 <section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-pattern"></div>
-  </div>
-  <div class="container hero-content">
-    <div class="hero-text">
-      <h1 class="hero-title">{tr.hero.title}</h1>
-      <p class="hero-subtitle">{tr.hero.subtitle}</p>
-      <p class="hero-desc">{tr.hero.text}</p>
-      <div class="hero-cta">
-        <a href="#quote" class="btn btn-primary">{tr.hero.ctaPrimary}</a>
-        <a href="#contact" class="btn btn-secondary">{tr.hero.ctaSecondary}</a>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">{tr.hero.title}</h1>
+        <p class="hero-subtitle">{tr.hero.subtitle}</p>
+        <p class="hero-desc">{tr.hero.text}</p>
+        <div class="hero-cta">
+          <a href="#quote" class="btn btn-primary">{tr.hero.ctaPrimary}<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
+          <a href="#contact" class="btn btn-secondary">{tr.hero.ctaSecondary}</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-image-grid"></div>
+        <img src={productImage} alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-card hero-card-1">
-        <div class="card-icon">🚢</div>
-        <span>{lang === 'ru' ? 'Морские перевозки' : 'Sea Freight'}</span>
-      </div>
-      <div class="hero-card hero-card-2">
-        <div class="card-icon">🚂</div>
-        <span>{lang === 'ru' ? 'Ж/Д транспорт' : 'Rail Transport'}</span>
-      </div>
-      <div class="hero-card hero-card-3">
-        <div class="card-icon">🏭</div>
-        <span>{lang === 'ru' ? 'Промышленные поставки' : 'Industrial Supply'}</span>
-      </div>
-      <div class="hero-card hero-card-4">
-        <div class="card-icon">📦</div>
-        <span>{lang === 'ru' ? 'До склада' : 'To Warehouse'}</span>
-      </div>
-    </div>
+    <ul class="transport-strip" aria-label={lang === 'ru' ? 'Варианты поставки' : 'Supply options'}>
+      <li>
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l13-4 13 4-5 7H8l-5-7ZM9 17V9h14v8M13 9V5h6v4M12 12h1m5 0h1M2 29c2-2 4-2 6 0 2-2 4-2 6 0 2-2 4-2 6 0 2-2 4-2 6 0 2-2 3-2 4-1" /></svg>
+        <span>{transportLabels[0]}</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h12a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM7 16h18M16 4v12M10 25l-4 5m16-5 4 5M9 28h14M11 20h1m8 0h1" /></svg>
+        <span>{transportLabels[1]}</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 28V15l9-5v8l9-5v15H3ZM21 28V4h5l3 24M7 23h1m6 0h1M5 28h24M23 9h3" /></svg>
+        <span>{transportLabels[2]}</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 28V13L16 5l13 8v15M8 28V17h16v11M8 21h16M8 25h16" /></svg>
+        <span>{transportLabels[3]}</span>
+      </li>
+    </ul>
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 140px 0 80px;
+    padding: 136px 0 0;
     overflow: hidden;
-    background: var(--color-graphite);
+    border-bottom: 1px solid var(--color-border);
+    background: #fff;
   }
-  .hero-bg {
+  .hero::before {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-  }
-  .hero-pattern {
-    position: absolute;
-    inset: 0;
-    opacity: 0.05;
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 20px,
-      rgba(255,255,255,0.03) 20px,
-      rgba(255,255,255,0.03) 40px
-    );
+    inset: 88px 0 0 40%;
+    background: #f1f7ff;
+    mask-image: linear-gradient(90deg, transparent, #000 34%);
+    content: '';
   }
   .hero-content {
+    display: grid;
+    position: relative;
+    grid-template-columns: .44fr .56fr;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 42px;
+  }
+  .hero-text { position: relative; z-index: 2; min-width: 0; }
+  .hero-title {
+    max-width: 740px;
+    margin-bottom: 26px;
+    color: var(--color-text);
+    font-size: clamp(42px, 4.3vw, 68px);
+    font-weight: 750;
+    line-height: 1.045;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+  }
+  .hero-subtitle {
+    max-width: 590px;
+    margin-bottom: 16px;
+    color: #445b76;
+    font-size: clamp(18px, 1.47vw, 23px);
+    line-height: 1.6;
+  }
+  .hero-desc {
+    max-width: 550px;
+    color: var(--color-text-muted);
+    font-size: clamp(17px, 1.33vw, 21px);
+    line-height: 1.65;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+  .hero-cta .btn { min-height: 60px; padding: 14px 24px; font-size: clamp(16px, 1.28vw, 20px); }
+  .hero-cta .btn-primary { gap: 20px; }
+  .hero-cta .btn-primary svg { flex: 0 0 auto; }
+  .hero-cta .btn-secondary { border-color: #cbd8e8; background: #fff; color: var(--color-text); }
+  .hero-cta .btn-secondary:hover { border-color: var(--color-accent); background: #f2f7ff; color: var(--color-accent); }
+  .hero-visual {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 64px;
-    align-items: center;
+    place-items: center;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 520px;
+    isolation: isolate;
   }
-  .hero-title {
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 800;
-    line-height: 1.1;
-    color: white;
-    margin-bottom: 24px;
+  .hero-image-grid {
+    position: absolute;
+    z-index: -1;
+    inset: -48px -120px -42px -25px;
+    background-image: linear-gradient(#c9dcf05c 1px, transparent 1px), linear-gradient(90deg, #c9dcf05c 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
   }
-  .hero-subtitle {
-    font-size: clamp(16px, 2vw, 20px);
-    color: var(--color-steel);
-    line-height: 1.7;
-    margin-bottom: 16px;
-    max-width: 540px;
-  }
-  .hero-desc {
-    font-size: 16px;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 40px;
-  }
-  .hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .hero-visual {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+  .hero-visual img { display: block; width: 120%; max-width: none; height: auto; object-fit: contain; }
+  .transport-strip {
     position: relative;
+    z-index: 2;
+    display: grid;
+    background: #fff;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
   }
-  .hero-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--radius);
-    padding: 28px;
+  .transport-strip li {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    backdrop-filter: blur(10px);
-    transition: var(--transition);
+    align-items: center;
+    min-width: 0;
+    min-height: 128px;
+    gap: 22px;
+    padding: 20px 22px;
+    border-left: 1px solid var(--color-border);
   }
-  .hero-card:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.2);
-    transform: translateY(-4px);
+  .transport-strip li:first-child { padding-left: 0; border-left: 0; }
+  .transport-strip svg { flex: 0 0 50px; width: 50px; height: 50px; color: var(--color-accent); }
+  .transport-strip span { color: #3b526e; font-size: 18px; font-weight: 600; line-height: 1.5; }
+  @media (min-width: 1600px) {
+    .hero { padding-top: 144px; }
+    .hero-content { gap: 30px; padding-bottom: 48px; }
   }
-  .card-icon {
-    font-size: 32px;
-    line-height: 1;
+  @media (max-width: 1100px) {
+    .hero { padding-top: 126px; }
+    .hero-content { grid-template-columns: .47fr .53fr; gap: 28px; }
+    .hero-title { font-size: 47px; }
+    .hero-cta .btn { min-height: 49px; padding: 12px 20px; font-size: 15px; }
+    .hero-subtitle { font-size: 17px; }
+    .hero-desc { font-size: 16px; }
+    .hero-visual { min-height: 430px; }
+    .hero-visual img { width: 112%; }
+    .transport-strip li { gap: 10px; padding-inline: 17px; }
+    .transport-strip svg { flex-basis: 31px; width: 31px; height: 31px; }
+    .transport-strip span { font-size: 12px; }
   }
-  .hero-card span {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.8);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  @media (max-width: 900px) {
-    .hero-content {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    .hero-subtitle, .hero-desc {
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .hero-cta {
-      justify-content: center;
-    }
-    .hero-visual {
-      order: -1;
-      max-width: 400px;
-      margin: 0 auto;
-    }
+  @media (max-width: 800px) {
+    .hero { padding-top: 112px; }
+    .hero::before { inset: 0; background: #fff; mask-image: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 34px; padding-bottom: 33px; }
+    .hero-title { max-width: 700px; font-size: clamp(38px, 6.8vw, 56px); }
+    .hero-subtitle { max-width: 650px; font-size: 16px; }
+    .hero-desc { max-width: 630px; font-size: 15px; }
+    .hero-visual { min-height: 0; aspect-ratio: 1.7; background: #f1f7ff; }
+    .hero-image-grid { inset: 0; mask-image: none; }
+    .hero-visual img { width: 100%; max-height: 390px; }
+    .transport-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .transport-strip li { min-height: 85px; padding-block: 18px; }
+    .transport-strip li:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .transport-strip li:nth-child(n+3) { border-top: 1px solid var(--color-border); }
   }
   @media (max-width: 480px) {
-    .hero-visual {
-      grid-template-columns: 1fr;
-    }
+    .hero { padding-top: 106px; }
+    .hero-content { gap: 27px; }
+    .hero-title { margin-bottom: 22px; font-size: clamp(36px, 9.3vw, 43px); line-height: 1.11; }
+    .hero-subtitle { margin-bottom: 13px; font-size: 15px; line-height: 1.8; }
+    .hero-desc { font-size: 14px; }
+    .hero-cta { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 25px; }
+    .hero-visual { aspect-ratio: 1.35; }
+    .hero-visual img { width: 112%; }
+    .transport-strip li { min-height: 85px; gap: 10px; padding: 15px 12px; }
+    .transport-strip svg { flex-basis: 27px; width: 27px; height: 27px; }
+    .transport-strip span { font-size: 11px; }
   }
 </style>

@@ -28,75 +28,14 @@ const tr = t[lang];
 </section>
 
 <style>
-  .benefits {
-    padding: 100px 0;
-    background: var(--color-bg-light);
-  }
-  .benefits-header {
-    text-align: center;
-    margin-bottom: 64px;
-  }
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  .benefit-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 36px 28px;
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-  }
-  .benefit-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--color-accent-light);
-  }
-  .benefit-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--color-accent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .benefit-card:hover::before {
-    opacity: 1;
-  }
-  .benefit-num {
-    font-size: 48px;
-    font-weight: 900;
-    color: var(--color-accent);
-    opacity: 0.15;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .benefit-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--color-text);
-  }
-  .benefit-desc {
-    font-size: 14px;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-  }
-
-  @media (max-width: 1024px) {
-    .benefits-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .benefits-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+.benefits { padding: 80px 0; background: white; border-bottom: 1px solid var(--color-border); }
+  .benefits-header { max-width: 780px; margin-bottom: 34px; text-align: left; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .benefit-card { min-width: 0; padding: 27px 24px 30px; background: white; border: 1px solid var(--color-border); border-top: 3px solid var(--color-accent); border-radius: var(--radius); transition: border-color .2s ease, box-shadow .2s ease; }
+  .benefit-card:hover { border-color: #b8cafa; box-shadow: 0 8px 24px rgba(18, 37, 64, .05); }
+  .benefit-num { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 32px; padding: 0 8px; margin-bottom: 26px; border: 1px solid #d5e2fa; border-radius: 4px; background: var(--color-bg-light); color: var(--color-accent); font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+  .benefit-title { margin-bottom: 12px; color: var(--color-text); font-size: 18px; line-height: 1.4; font-weight: 700; letter-spacing: -.025em; }
+  .benefit-desc { color: var(--color-text-muted); font-size: 14px; line-height: 1.8; }
+  @media (max-width: 1050px) { .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .benefits { padding: 56px 0; } .benefits-header { margin-bottom: 25px; } .benefits-grid { grid-template-columns: 1fr; gap: 13px; } .benefit-card { padding: 23px; } .benefit-num { margin-bottom: 18px; } }
 </style>

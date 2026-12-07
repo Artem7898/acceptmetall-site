@@ -60,95 +60,21 @@ const tr = t[lang];
 </section>
 
 <style>
-  .supplies {
-    padding: 100px 0;
-    background: var(--color-bg-light);
-  }
-  .supplies-header {
-    text-align: center;
-    margin-bottom: 64px;
-  }
-  .supplies-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .supply-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 40px;
-    transition: var(--transition);
-  }
-  .supply-card:hover {
-    box-shadow: var(--shadow-lg);
-  }
-  .supply-icon {
-    font-size: 40px;
-    margin-bottom: 20px;
-  }
-  .supply-title {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--color-text);
-  }
-  .supply-text {
-    font-size: 15px;
-    color: var(--color-text-muted);
-    line-height: 1.7;
-    margin-bottom: 28px;
-  }
-  .supply-routes {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-  .route {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    background: var(--color-bg-light);
-    border-radius: var(--radius-sm);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-  .route-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  .route-dot.cn { background: #de2910; }
-  .route-dot.in { background: #ff9932; }
-  .route-dot.eu { background: #003399; }
-  .route-dot.ru { background: #1c3578; }
-  .route-arrow {
-    color: var(--color-steel);
-    font-weight: 400;
-  }
-  .eu-note {
-    display: flex;
-    gap: 10px;
-    padding: 16px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    color: #1e40af;
-    line-height: 1.6;
-  }
-  .eu-note svg {
-    flex-shrink: 0;
-    color: #3b82f6;
-  }
-
-  @media (max-width: 768px) {
-    .supplies-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+.supplies { padding: 88px 0; background: white; }
+  .supplies-header { max-width: 800px; margin-bottom: 34px; text-align: left; }
+  .supplies-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .supply-card { min-width: 0; padding: 32px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius); transition: border-color .2s ease; }
+  .supply-card:hover { border-color: #a8bfe9; }
+  .supply-icon { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin-bottom: 25px; background: var(--color-bg-light); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 30px; line-height: 1; }
+  .supply-title { margin-bottom: 14px; color: var(--color-text); font-size: 24px; line-height: 1.35; font-weight: 700; letter-spacing: -.03em; }
+  .supply-text { margin-bottom: 25px; color: var(--color-text-muted); font-size: 15px; line-height: 1.85; }
+  .supply-routes { display: flex; flex-direction: column; gap: 9px; margin-bottom: 20px; }
+  .route { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 13px 16px; background: var(--color-bg-light); border: 1px solid #e5ecf5; border-radius: 4px; color: var(--color-text); font-size: 13px; font-weight: 600; }
+  .route-dot { display: inline-block; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; }
+  .route-dot.cn { background: #de2910; } .route-dot.in { background: #cd7515; } .route-dot.eu { background: #003399; } .route-dot.ru { background: #1c3578; }
+  .route-arrow { margin-inline: 5px; color: #6a83a1; font-size: 18px; font-weight: 400; }
+  .eu-note { display: flex; gap: 10px; padding: 15px 17px; background: #eff5ff; border: 1px solid #cdddf8; border-radius: 4px; color: #335a96; font-size: 13px; line-height: 1.75; }
+  .eu-note svg { flex-shrink: 0; margin-top: 3px; color: var(--color-accent); }
+  @media (max-width: 768px) { .supplies-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .supplies { padding: 58px 0; } .supplies-header { margin-bottom: 26px; } .supply-card { padding: 25px 23px; } .supply-title { font-size: 22px; } .route { padding: 12px; gap: 8px; } }
 </style>

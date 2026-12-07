@@ -66,68 +66,18 @@ const tr = t[lang];
 </section>
 
 <style>
-  .contact {
-    padding: 100px 0;
-    background: white;
-  }
-  .contact-header {
-    text-align: center;
-    margin-bottom: 64px;
-  }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .contact-card {
-    background: var(--color-bg-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 40px;
-  }
-  .contact-flag {
-    font-size: 32px;
-    margin-bottom: 16px;
-  }
-  .contact-company {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    color: var(--color-text);
-  }
-  .contact-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 16px;
-  }
-  .detail-label {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-muted);
-  }
-  .detail-value {
-    font-size: 14px;
-    color: var(--color-text);
-    line-height: 1.5;
-  }
-  .detail-link {
-    font-size: 14px;
-    color: var(--color-accent);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .detail-link:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+.contact { padding: 88px 0 40px; background: white; }
+  .contact-header { max-width: 800px; margin-bottom: 34px; text-align: left; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .contact-card { min-width: 0; padding: 30px; border: 1px solid var(--color-border); border-top: 3px solid var(--color-accent); border-radius: var(--radius); background: white; }
+  .contact-flag { margin-bottom: 23px; font-size: 30px; line-height: 1.2; }
+  .contact-company { margin-bottom: 25px; color: var(--color-text); font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -.03em; }
+  .contact-detail { display: flex; flex-direction: column; gap: 6px; margin-bottom: 19px; }
+  .contact-detail:last-child { margin-bottom: 0; }
+  .detail-label { color: var(--color-text-muted); font-size: 10px; line-height: 1.5; font-weight: 650; text-transform: uppercase; letter-spacing: .09em; }
+  .detail-value { color: var(--color-text); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+  .detail-link { align-self: flex-start; color: var(--color-accent); font-size: 15px; line-height: 1.7; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .detail-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .contact { padding: 58px 0 30px; } .contact-header { margin-bottom: 26px; } .contact-card { padding: 25px; } .contact-company { font-size: 22px; } }
 </style>

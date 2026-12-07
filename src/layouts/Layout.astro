@@ -9,11 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t[lang];
 
-const otherLang: Lang = lang === 'ru' ? 'en' : 'ru';
 const BASE_URL = import.meta.env.BASE_URL;
-
-const homePath = `${BASE_URL}`;
-const otherPath = lang === 'ru' ? `${BASE_URL}en/` : `${BASE_URL}`;
 
 const ruCanonical = new URL(BASE_URL, Astro.site);
 const enCanonical = new URL(`${BASE_URL}en/`, Astro.site);
@@ -88,51 +84,9 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(schemaJson).di
 
 <body>
   <slot />
-
-  <div class="lang-switcher-fixed">
-    <a
-      href={otherPath}
-      class="lang-btn"
-      aria-label={`Switch to ${otherLang === 'ru' ? 'Russian' : 'English'}`}
-    >
-      {otherLang.toUpperCase()}
-    </a>
-  </div>
 </body>
 </html>
 
 <style is:global>
   @import '../styles/global.css';
-</style>
-
-<style>
-  .lang-switcher-fixed {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1001;
-  }
-
-  .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid var(--color-border, #ccc);
-    border-radius: 50%;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-text, #333);
-    text-decoration: none;
-    box-shadow: var(--shadow, 0 2px 8px rgba(0, 0, 0, 0.1));
-    transition: var(--transition, all 0.3s ease);
-  }
-
-  .lang-btn:hover {
-    background: var(--color-accent, #007bff);
-    color: white;
-    border-color: var(--color-accent, #007bff);
-  }
 </style>

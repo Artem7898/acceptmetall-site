@@ -35,7 +35,8 @@ const tr = t.en;
     min-height: 60vh;
   }
   .legal-page h1 {
-    font-size: 36px;
+    font-size: clamp(26px, 5vw, 36px);
+    overflow-wrap: anywhere;
     font-weight: 800;
     margin-bottom: 40px;
     color: var(--color-text);
