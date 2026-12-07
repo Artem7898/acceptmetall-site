@@ -1,10 +1,14 @@
 ---
 import { t, type Lang } from '../../i18n/translations';
-import { resolveOrderEndpoint } from '../../scripts/order-client.mjs';
+import { getOrderSettings } from '../../config/orders.mjs';
+import OrderUnavailable from '../OrderUnavailable.astro';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const tr = t[lang];
-const endpoint = resolveOrderEndpoint(import.meta.env.PUBLIC_ORDER_API_URL);
+const orders = getOrderSettings({
+  enabled: import.meta.env.PUBLIC_ORDER_FORMS_ENABLED,
+  endpoint: import.meta.env.PUBLIC_ORDER_API_URL,
+});
 const privacyPath = lang === 'ru' ? '/privacy/' : '/en/privacy/';
 ---
 
@@ -13,9 +17,13 @@ const privacyPath = lang === 'ru' ? '/privacy/' : '/en/privacy/';
     <div class="quote-header">
       <span class="section-label">{lang === 'ru' ? 'Заявка' : 'Request'}</span>
       <h2 class="section-title">{tr.quoteForm.title}</h2>
-      <p class="section-desc">{tr.quoteForm.subtitle}</p>
+      <p class="section-desc">{orders.enabled ? tr.quoteForm.subtitle : lang === 'ru'
+        ? 'Отправьте параметры продукции и файл спецификации по электронной почте или свяжитесь с нами по телефону.'
+        : 'Email your product requirements and specification file, or contact us by phone.'}</p>
     </div>
-    <form class="quote-form" id="quoteForm" data-order-form data-lang={lang} method="post" action={endpoint} enctype="multipart/form-data">
+    {orders.enabled ? (
+      <>
+        <form class="quote-form" id="quoteForm" data-order-form data-lang={lang} method="post" action={orders.endpoint} enctype="multipart/form-data">
       <input type="hidden" name="kind" value="quote" />
       <input type="hidden" name="lang" value={lang} />
       <fieldset disabled data-order-fields>
@@ -104,6 +112,10 @@ const privacyPath = lang === 'ru' ? '/privacy/' : '/en/privacy/';
       <noscript><p>{lang === 'ru' ? 'Для отправки формы включите JavaScript или позвоните: +7 (904) 551-17-63.' : 'Enable JavaScript to submit this form, or call +7 (904) 551-17-63.'}</p></noscript>
     </form>
     <p data-order-result="quoteForm" class="form-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      </>
+    ) : (
+      <OrderUnavailable lang={lang} />
+    )}
   </div>
 </section>
 

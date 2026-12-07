@@ -1,0 +1,80 @@
+---
+import type { Lang } from '../i18n/translations';
+import { contacts } from '../config/contacts';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<aside class="order-unavailable" data-order-unavailable aria-label={lang === 'ru' ? 'Способы отправить запрос' : 'How to contact us'}>
+  <p class="unavailable-message">{lang === 'ru'
+    ? 'Онлайн-формы временно недоступны. Отправьте запрос по электронной почте или позвоните.'
+    : 'Online forms are temporarily unavailable. Email your request or call us.'}</p>
+  <ul class="contact-methods">
+    <li class="email-method">
+      <span class="method-label">Email</span>
+      <a href={`mailto:${contacts.requestsEmail}`}>{contacts.requestsEmail}</a>
+    </li>
+    <li>
+      <span class="method-label">ООО «Акцепт-2»</span>
+      <a href={`tel:${contacts.accept2PhoneHref}`}>{contacts.accept2Phone}</a>
+    </li>
+    <li>
+      <span class="method-label">FIBERFLEX OÜ</span>
+      <a href={`tel:${contacts.fiberflexPhoneHref}`}>{contacts.fiberflexPhone}</a>
+    </li>
+  </ul>
+</aside>
+
+<style>
+  .order-unavailable {
+    max-width: 1040px;
+    padding: 28px 30px;
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .unavailable-message {
+    max-width: 780px;
+    color: var(--color-text);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 30px;
+    margin: 23px 0 0;
+    padding: 23px 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+  }
+  .email-method { grid-column: 1 / -1; }
+  .method-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .contact-methods a {
+    display: inline-block;
+    padding-block: 4px;
+    color: var(--color-accent);
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .contact-methods a:hover { color: var(--color-accent-hover); }
+  @media (max-width: 640px) {
+    .order-unavailable { padding: 22px 19px; }
+    .unavailable-message { font-size: 15px; }
+    .contact-methods { grid-template-columns: 1fr; gap: 18px; padding-top: 20px; }
+    .contact-methods a { font-size: 16px; }
+  }
+</style>

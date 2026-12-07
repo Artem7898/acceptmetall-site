@@ -19,6 +19,7 @@ jobs:
       contents: read
     env:
       ASTRO_TELEMETRY_DISABLED: 1
+      PUBLIC_ORDER_FORMS_ENABLED: ${{ vars.PUBLIC_ORDER_FORMS_ENABLED || 'false' }}
       PUBLIC_ORDER_API_URL: ${{ vars.PUBLIC_ORDER_API_URL }}
     steps:
       - name: Checkout
@@ -39,20 +40,14 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Validate Pages order configuration
+        run: node scripts/check-pages-orders.mjs --config-only
+
       - name: Build
         run: npm run build
 
-      - name: Validate Pages order API configuration
-        run: |
-          node --input-type=module <<'JS'
-          const raw = process.env.PUBLIC_ORDER_API_URL;
-          let endpoint;
-          try { endpoint = new URL(raw); } catch {}
-          if (!endpoint || endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash || endpoint.pathname !== '/api/orders') {
-            console.error('Configure the GitHub repository variable PUBLIC_ORDER_API_URL with the deployed HTTPS order endpoint, e.g. https://orders.example.com/api/orders. GitHub Pages cannot run the order API. Publishing is blocked until it is configured.');
-            process.exit(1);
-          }
-          JS
+      - name: Validate published order mode
+        run: node scripts/check-pages-orders.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

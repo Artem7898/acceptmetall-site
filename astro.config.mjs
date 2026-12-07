@@ -1,18 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
+import { getOrderSettings } from './src/config/orders.mjs';
 
 const mode = process.env.NODE_ENV || (process.argv.includes('dev') ? 'development' : 'production');
 const publicEnv = loadEnv(mode, process.cwd(), 'PUBLIC_');
-const endpoint = process.env.PUBLIC_ORDER_API_URL ?? publicEnv.PUBLIC_ORDER_API_URL;
-let orderOrigin = '';
-if (endpoint) {
-  const url = new URL(endpoint);
-  if (url.protocol !== 'https:' || url.username || url.password || url.hash || url.search) {
-    throw new Error('PUBLIC_ORDER_API_URL must be an HTTPS endpoint without credentials, query, or fragment.');
-  }
-  orderOrigin = ` ${url.origin}`;
-}
+const orders = getOrderSettings({
+  enabled: process.env.PUBLIC_ORDER_FORMS_ENABLED ?? publicEnv.PUBLIC_ORDER_FORMS_ENABLED,
+  endpoint: process.env.PUBLIC_ORDER_API_URL ?? publicEnv.PUBLIC_ORDER_API_URL,
+});
+const orderOrigin = orders.origin ? ` ${orders.origin}` : '';
 
 export default defineConfig({
   site: 'https://acceptmetall.ru',
